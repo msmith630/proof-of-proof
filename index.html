@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POC-000: Proof of Proof — A Working Field Manual on Proof of Concepts</title>
+  <meta name="description" content="POC-000 is a self-verifying static Proof of Concept teaching the craft of Proof of Concepts: taxonomy diagnostics, 5-step hypothesis lifecycle, live charter &amp; scope-creep simulator, and historical archive.">
+  <meta name="theme-color" content="#f5f1ea">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle archival paper grain texture overlay via SVG feTurbulence -->
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="archival-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#archival-grain)"></rect>
+  </svg>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" id="brand-link" aria-label="POC-000 Proof of Proof home">
+        <span class="brand-code">POC-000</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-title">Proof of Proof</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#taxonomy" class="nav-link" id="nav-taxonomy">01 Taxonomy</a>
+        <a href="#anatomy" class="nav-link" id="nav-anatomy">02 Anatomy</a>
+        <a href="#charter-lab" class="nav-link" id="nav-charter">03 Charter Lab</a>
+        <a href="#archive" class="nav-link" id="nav-archive">04 Archive</a>
+        <a href="#verdict" class="nav-link" id="nav-verdict">05 Verdict</a>
+      </nav>
+
+      <a href="#meta-dossier" class="header-telemetry" id="header-telemetry-link" aria-label="Jump to live experiment dossier">
+        <span class="telemetry-clock" id="header-clock">00:00</span>
+        <span class="telemetry-sep" aria-hidden="true">/</span>
+        <span class="telemetry-status" id="header-status" data-state="hypothesis">HYPOTHESIS</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 00: SELF-VERIFYING HERO & LIVE META-LEDGER -->
+    <section class="section hero-section" id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-editorial">
+            <p class="folio-label">SPECIFICATION № 000 · SELF-VERIFYING FIELD MANUAL</p>
+            <h1 id="hero-heading" class="hero-title">
+              Proof of <em>Proof</em>
+            </h1>
+            <p class="hero-lede">
+              Most teams waste months building production software to answer a question a five-day experiment could falsify. This site is itself <strong>Proof of Concept #000</strong>—a bounded artifact built to prove how small, sharp proofs buy certainty.
+            </p>
+
+            <div class="protocol-box" aria-label="Experiment H0 specification">
+              <div class="protocol-row">
+                <span class="protocol-key">HYPOTHESIS H₀</span>
+                <p class="protocol-val">
+                  “A lightweight static site can teach, model, and validate the Proof of Concept craft in under 90 seconds.”
+                </p>
+              </div>
+              <div class="protocol-row">
+                <span class="protocol-key">KILL CRITERION</span>
+                <p class="protocol-val">
+                  Fails if a visitor cannot separate a PoC from an MVP, draft a bounded charter without scope creep, and log a falsifiable verdict in one sitting.
+                </p>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#artifact-diagnostic" class="btn btn-primary" id="hero-cta-diagnostic">Run 3-Question Diagnostic</a>
+              <a href="#charter-lab" class="btn btn-secondary" id="hero-cta-charter">Open Charter Simulator</a>
+            </div>
+          </div>
+
+          <aside class="dossier-sheet" id="meta-dossier" aria-labelledby="dossier-heading">
+            <div class="dossier-header">
+              <div>
+                <p class="dossier-kicker">LIVE META-LEDGER</p>
+                <h2 id="dossier-heading" class="dossier-title">Experiment Dossier · POC-000</h2>
+              </div>
+              <span class="status-tag" id="dossier-status-badge" data-state="hypothesis">HYPOTHESIS</span>
+            </div>
+
+            <!-- State Machine Progression Rail -->
+            <div class="state-rail" role="group" aria-label="Experiment lifecycle state">
+              <div class="state-node is-active" id="state-node-hypothesis">
+                <span class="state-index">01</span>
+                <span class="state-name">Hypothesis</span>
+              </div>
+              <div class="state-connector" aria-hidden="true"></div>
+              <div class="state-node" id="state-node-testing">
+                <span class="state-index">02</span>
+                <span class="state-name">Testing</span>
+              </div>
+              <div class="state-connector" aria-hidden="true"></div>
+              <div class="state-node" id="state-node-verdict">
+                <span class="state-index">03</span>
+                <span class="state-name" id="state-node-verdict-label">Proven</span>
+              </div>
+            </div>
+
+            <!-- Timebox Telemetry -->
+            <div class="dossier-telemetry">
+              <div class="telemetry-row">
+                <span class="meta-label">SESSION ELAPSED / TARGET</span>
+                <span class="mono-readout">
+                  <span id="session-timer">00:00</span>
+                  <span class="readout-muted"> / 01:30</span>
+                </span>
+              </div>
+              <div class="hairline-meter" aria-hidden="true">
+                <div class="hairline-meter-fill" id="timebox-bar"></div>
+              </div>
+            </div>
+
+            <!-- Verifiable Milestones -->
+            <div class="milestone-block">
+              <div class="milestone-head">
+                <span class="meta-label">VERIFIABLE SESSION MILESTONES</span>
+                <span class="mono-readout" id="milestone-counter">0 / 4 LOGGED</span>
+              </div>
+              <ul class="milestone-list" id="milestone-list">
+                <li class="milestone-item" id="milestone-diagnostic" data-complete="false">
+                  <span class="milestone-mark" aria-hidden="true"></span>
+                  <div class="milestone-copy">
+                    <span class="milestone-code">M-01</span>
+                    <span class="milestone-text">Artifact diagnostic evaluated</span>
+                  </div>
+                  <span class="milestone-time" id="milestone-diagnostic-time">PENDING</span>
+                </li>
+                <li class="milestone-item" id="milestone-lifecycle" data-complete="false">
+                  <span class="milestone-mark" aria-hidden="true"></span>
+                  <div class="milestone-copy">
+                    <span class="milestone-code">M-02</span>
+                    <span class="milestone-text">Lifecycle specimen inspected</span>
+                  </div>
+                  <span class="milestone-time" id="milestone-lifecycle-time">PENDING</span>
+                </li>
+                <li class="milestone-item" id="milestone-charter" data-complete="false">
+                  <span class="milestone-mark" aria-hidden="true"></span>
+                  <div class="milestone-copy">
+                    <span class="milestone-code">M-03</span>
+                    <span class="milestone-text">PoC charter drafted or copied</span>
+                  </div>
+                  <span class="milestone-time" id="milestone-charter-time">PENDING</span>
+                </li>
+                <li class="milestone-item" id="milestone-verdict" data-complete="false">
+                  <span class="milestone-mark" aria-hidden="true"></span>
+                  <div class="milestone-copy">
+                    <span class="milestone-code">M-04</span>
+                    <span class="milestone-text">Formal meta-verdict logged</span>
+                  </div>
+                  <span class="milestone-time" id="milestone-verdict-time">PENDING</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="dossier-footer">
+              <p class="dossier-note" id="dossier-guidance">
+                Interact with any module below to transition POC-000 from hypothesis into active verification.
+              </p>
+            </div>
+
+            <!-- Archival Ink Stamp (revealed when verified/closed) -->
+            <div class="ink-stamp" id="dossier-stamp" aria-live="polite" hidden>
+              <span class="ink-stamp-top" id="dossier-stamp-top">POC-000 · VERIFIED</span>
+              <span class="ink-stamp-main" id="dossier-stamp-main">PROVEN</span>
+              <span class="ink-stamp-meta" id="dossier-stamp-meta">00:00 · 4/4 CHECKS</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: TAXONOMY MATRIX & DIAGNOSTIC -->
+    <section class="section section-ruled" id="taxonomy" aria-labelledby="taxonomy-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <p class="folio-label">SEC. 01 · TAXONOMY &amp; DIAGNOSTIC</p>
+            <h2 id="taxonomy-heading" class="section-title">Proof of Concept vs. Prototype vs. MVP</h2>
+          </div>
+          <p class="section-lede">
+            Each artifact resolves a distinct class of uncertainty. Building an MVP when you still have an unproven technical risk is the most expensive way to run a science experiment.
+          </p>
+        </div>
+
+        <!-- Taxonomy Focus Tabs -->
+        <div class="tab-bar" role="tablist" aria-label="Compare artifact types" id="taxonomy-tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" id="tax-tab-all" data-artifact="all">
+            All Three Side-by-Side
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tax-tab-poc" data-artifact="poc">
+            Proof of Concept <span class="tab-sub">Feasibility</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tax-tab-prototype" data-artifact="prototype">
+            Prototype <span class="tab-sub">Usability</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tax-tab-mvp" data-artifact="mvp">
+            MVP <span class="tab-sub">Viability</span>
+          </button>
+        </div>
+
+        <div class="matrix-wrap" id="taxonomy-matrix-wrap" data-focus="all">
+          <table class="taxonomy-table" aria-describedby="taxonomy-callout">
+            <thead>
+              <tr>
+                <th scope="col" class="col-dim">Dimension</th>
+                <th scope="col" class="col-poc" data-col="poc">
+                  <span class="th-kicker">FEASIBILITY</span>
+                  <span class="th-title">Proof of Concept</span>
+                </th>
+                <th scope="col" class="col-prototype" data-col="prototype">
+                  <span class="th-kicker">USABILITY</span>
+                  <span class="th-title">Prototype</span>
+                </th>
+                <th scope="col" class="col-mvp" data-col="mvp">
+                  <span class="th-kicker">VIABILITY</span>
+                  <span class="th-title">Minimum Viable Product</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Core Question</th>
+                <td data-col="poc"><strong>Can this actually work?</strong></td>
+                <td data-col="prototype"><strong>How should this look and flow?</strong></td>
+                <td data-col="mvp"><strong>Will real users adopt or pay for it?</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Purpose</th>
+                <td data-col="poc">De-risk a single technical, algorithmic, or operational unknown before committing architecture.</td>
+                <td data-col="prototype">Validate mental models, ergonomics, and end-to-end interaction flows with representative users.</td>
+                <td data-col="mvp">Deliver real value to early adopters and measure retention, willingness to pay, and market pull.</td>
+              </tr>
+              <tr>
+                <th scope="row">Audience</th>
+                <td data-col="poc">Internal engineers, architects, and technical decision-makers.</td>
+                <td data-col="prototype">Product stakeholders, design partners, and moderated test participants.</td>
+                <td data-col="mvp">External customers operating in a live production environment.</td>
+              </tr>
+              <tr>
+                <th scope="row">Timebox</th>
+                <td data-col="poc"><span class="mono-inline">2–10 days</span></td>
+                <td data-col="prototype"><span class="mono-inline">1–3 weeks</span></td>
+                <td data-col="mvp"><span class="mono-inline">4–12 weeks</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Fidelity</th>
+                <td data-col="poc">Narrow &amp; deep on the risky mechanism; raw CLI, script, or bare harness everywhere else.</td>
+                <td data-col="prototype">High visual &amp; interactive realism; simulated data, clickable flows, minimal backend plumbing.</td>
+                <td data-col="mvp">Production-grade reliability on a constrained feature set: auth, telemetry, recovery, support.</td>
+              </tr>
+              <tr>
+                <th scope="row">Throwaway Rate</th>
+                <td data-col="poc"><span class="mono-inline">80–100%</span> disposable by design.</td>
+                <td data-col="prototype"><span class="mono-inline">40–70%</span> code discarded; design decisions retained.</td>
+                <td data-col="mvp"><span class="mono-inline">&lt;20%</span> discarded; evolves into the core product.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="editorial-note" id="taxonomy-callout" aria-live="polite">
+          <span class="note-tag" id="taxonomy-note-tag">DECISION RULE</span>
+          <p class="note-text" id="taxonomy-note-text">
+            Sequence matters: prove <strong>feasibility</strong> before polishing <strong>usability</strong>, and validate usability before hardening a market-facing <strong>MVP</strong>.
+          </p>
+        </div>
+
+        <!-- 3-Question Artifact Diagnostic -->
+        <div class="diagnostic-panel" id="artifact-diagnostic">
+          <div class="diagnostic-header">
+            <div>
+              <p class="folio-label">INTERACTIVE DIAGNOSTIC · 3 QUESTIONS</p>
+              <h3 class="subsection-title">Which Artifact Do You Actually Need?</h3>
+            </div>
+            <span class="mono-readout" id="diagnostic-progress">0 / 3 ANSWERED</span>
+          </div>
+
+          <div class="diagnostic-grid">
+            <form class="diagnostic-form" id="diagnostic-form" novalidate>
+              <fieldset class="question-group">
+                <legend class="question-legend">
+                  <span class="q-num">Q1</span> What is your primary unknown right now?
+                </legend>
+                <div class="choice-list">
+                  <label class="choice-option" for="q1-technical">
+                    <input type="radio" name="unknown" id="q1-technical" value="poc">
+                    <span class="choice-body">
+                      <span class="choice-title">Mechanism or Feasibility</span>
+                      <span class="choice-desc">Can the algorithm, integration, latency budget, or architecture physically work?</span>
+                    </span>
+                  </label>
+                  <label class="choice-option" for="q1-usability">
+                    <input type="radio" name="unknown" id="q1-usability" value="prototype">
+                    <span class="choice-body">
+                      <span class="choice-title">Workflow or Usability</span>
+                      <span class="choice-desc">Will people grasp the interface, sequence, and mental model without friction?</span>
+                    </span>
+                  </label>
+                  <label class="choice-option" for="q1-viability">
+                    <input type="radio" name="unknown" id="q1-viability" value="mvp">
+                    <span class="choice-body">
+                      <span class="choice-title">Demand or Market Viability</span>
+                      <span class="choice-desc">Will customers actually adopt, retain, and pay for this in real workflows?</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="question-group">
+                <legend class="question-legend">
+                  <span class="q-num">Q2</span> Who needs to inspect or use this artifact?
+                </legend>
+                <div class="choice-list">
+                  <label class="choice-option" for="q2-internal">
+                    <input type="radio" name="audience" id="q2-internal" value="poc">
+                    <span class="choice-body">
+                      <span class="choice-title">Internal Engineering &amp; Architecture</span>
+                      <span class="choice-desc">Builders deciding whether a technical path is viable or dead.</span>
+                    </span>
+                  </label>
+                  <label class="choice-option" for="q2-stakeholders">
+                    <input type="radio" name="audience" id="q2-stakeholders" value="prototype">
+                    <span class="choice-body">
+                      <span class="choice-title">Stakeholders &amp; Test Participants</span>
+                      <span class="choice-desc">Design partners, buyers, or moderated users giving structured feedback.</span>
+                    </span>
+                  </label>
+                  <label class="choice-option" for="q2-market">
+                    <input type="radio" name="audience" id="q2-market" value="mvp">
+                    <span class="choice-body">
+                      <span class="choice-title">External Production Customers</span>
+                      <span class="choice-desc">Real end-users relying on the software to complete live jobs.</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="question-group">
+                <legend class="question-legend">
+                  <span class="q-num">Q3</span> What throwaway rate can you accept once the answer is clear?
+                </legend>
+                <div class="choice-list">
+                  <label class="choice-option" for="q3-high">
+                    <input type="radio" name="throwaway" id="q3-high" value="poc">
+                    <span class="choice-body">
+                      <span class="choice-title">80–100% Disposable</span>
+                      <span class="choice-desc">The code exists strictly to buy certainty and can be archived next week.</span>
+                    </span>
+                  </label>
+                  <label class="choice-option" for="q3-medium">
+                    <input type="radio" name="throwaway" id="q3-medium" value="prototype">
+                    <span class="choice-body">
+                      <span class="choice-title">40–70% Disposable</span>
+                      <span class="choice-desc">Interaction decisions survive; quick UI scaffolding and mocks get replaced.</span>
+                    </span>
+                  </label>
+                  <label class="choice-option" for="q3-low">
+                    <input type="radio" name="throwaway" id="q3-low" value="mvp">
+                    <span class="choice-body">
+                      <span class="choice-title">Under 20% Disposable</span>
+                      <span class="choice-desc">This codebase must harden and evolve into supported production software.</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="diagnostic-actions">
+                <button type="submit" class="btn btn-primary" id="run-diagnostic-btn">Compute Recommendation</button>
+                <button type="button" class="btn btn-ghost" id="reset-diagnostic-btn">Clear Answers</button>
+              </div>
+            </form>
+
+            <div class="diagnostic-output" id="diagnostic-result" aria-live="polite">
+              <p class="output-kicker">DIAGNOSTIC READOUT</p>
+              <h4 class="output-title" id="diagnostic-verdict-title">Awaiting Input</h4>
+              <p class="output-body" id="diagnostic-verdict-body">
+                Answer all three questions on the left to compute whether your next step should be a disposable Proof of Concept, an interactive Prototype, or a scoped MVP.
+              </p>
+
+              <dl class="output-specs" id="diagnostic-specs" hidden>
+                <div class="spec-pair">
+                  <dt>Recommended Timebox</dt>
+                  <dd id="diagnostic-timebox">—</dd>
+                </div>
+                <div class="spec-pair">
+                  <dt>Primary Signal</dt>
+                  <dd id="diagnostic-signal">—</dd>
+                </div>
+                <div class="spec-pair">
+                  <dt>First Action</dt>
+                  <dd id="diagnostic-first-action">—</dd>
+                </div>
+              </dl>
+
+              <div class="tension-alert" id="diagnostic-tension" hidden>
+                <span class="tension-label">SCOPE TENSION DETECTED</span>
+                <p id="diagnostic-tension-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ANATOMY OF A GOOD POC (5-STEP HYPOTHESIS LIFECYCLE) -->
+    <section class="section section-ruled" id="anatomy" aria-labelledby="anatomy-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <p class="folio-label">SEC. 02 · HYPOTHESIS LIFECYCLE</p>
+            <h2 id="anatomy-heading" class="section-title">The Anatomy of a Good PoC</h2>
+          </div>
+          <p class="section-lede">
+            A disciplined Proof of Concept behaves like a laboratory apparatus, not a miniature product. Inspect each stage to contrast sound experimental craft against its most common failure mode.
+          </p>
+        </div>
+
+        <div class="lifecycle-nav-wrap">
+          <div class="lifecycle-steps" role="tablist" aria-label="Five steps of the PoC lifecycle" id="lifecycle-tablist">
+            <button type="button" class="step-tab is-active" role="tab" aria-selected="true" aria-controls="lifecycle-panel" id="step-btn-1" data-step="0">
+              <span class="step-num">01</span>
+              <span class="step-label">Isolate Riskiest Assumption</span>
+            </button>
+            <button type="button" class="step-tab" role="tab" aria-selected="false" aria-controls="lifecycle-panel" id="step-btn-2" data-step="1">
+              <span class="step-num">02</span>
+              <span class="step-label">Define Kill Criteria</span>
+            </button>
+            <button type="button" class="step-tab" role="tab" aria-selected="false" aria-controls="lifecycle-panel" id="step-btn-3" data-step="2">
+              <span class="step-num">03</span>
+              <span class="step-label">Timebox Aggressively</span>
+            </button>
+            <button type="button" class="step-tab" role="tab" aria-selected="false" aria-controls="lifecycle-panel" id="step-btn-4" data-step="3">
+              <span class="step-num">04</span>
+              <span class="step-label">Build the Thinnest Slice</span>
+            </button>
+            <button type="button" class="step-tab" role="tab" aria-selected="false" aria-controls="lifecycle-panel" id="step-btn-5" data-step="4">
+              <span class="step-num">05</span>
+              <span class="step-label">Decide: Commit, Pivot, Archive</span>
+            </button>
+          </div>
+          <div class="lifecycle-meta-bar">
+            <span class="mono-readout" id="lifecycle-inspected-count">1 / 5 STEPS INSPECTED</span>
+            <div class="step-pager">
+              <button type="button" class="pager-btn" id="step-prev" aria-label="Previous lifecycle step">← Prev</button>
+              <button type="button" class="pager-btn" id="step-next" aria-label="Next lifecycle step">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="specimen-sheet" id="lifecycle-panel" role="tabpanel" aria-labelledby="step-btn-1">
+          <div class="specimen-header">
+            <div>
+              <p class="specimen-kicker" id="step-phase-kicker">STEP 01 · SCOPING THE UNKNOWN</p>
+              <h3 class="specimen-title" id="step-title">Isolate the Riskiest Assumption</h3>
+            </div>
+            <p class="specimen-maxim" id="step-maxim">
+              “Test the load-bearing beam first, never the paint.”
+            </p>
+          </div>
+
+          <p class="specimen-summary" id="step-summary">
+            Every ambitious idea hides one assumption that, if false, renders the entire project worthless. Name that single unknown and refuse to build anything adjacent to it.
+          </p>
+
+          <div class="comparison-grid">
+            <div class="comparison-col col-good">
+              <div class="col-header">
+                <span class="col-badge badge-proven">GOOD POC SPECIMEN</span>
+                <span class="col-deliverable" id="step-good-tag">FALSIFIABLE &amp; NARROW</span>
+              </div>
+              <blockquote class="specimen-quote" id="step-good-example">
+                “Can our CRDT merge 10,000 offline edits from 4 simulated mobile clients in under 250ms inside IndexedDB without memory spikes above 120MB?”
+              </blockquote>
+              <ul class="trait-list" id="step-good-traits">
+                <li>Names a single concrete technical bottleneck.</li>
+                <li>Uses synthetic test harnesses instead of a real app UI.</li>
+                <li>Produces an unambiguous pass/fail measurement.</li>
+              </ul>
+            </div>
+
+            <div class="comparison-col col-bad">
+              <div class="col-header">
+                <span class="col-badge badge-anti">COMMON ANTI-PATTERN</span>
+                <span class="col-deliverable" id="step-bad-tag">DILUTED &amp; UNFALSIFIABLE</span>
+              </div>
+              <blockquote class="specimen-quote" id="step-bad-example">
+                “Let’s build a mini version of the offline app with login, dark mode, settings, and syncing so leadership can get a feel for the experience.”
+              </blockquote>
+              <ul class="trait-list" id="step-bad-traits">
+                <li>Burns 70% of the sprint on solved boilerplate (auth, styling).</li>
+                <li>Hides the hard problem behind happy-path demo data.</li>
+                <li>Invites feedback on typography instead of feasibility.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE POC CHARTER & SCOPE-CREEP SIMULATOR -->
+    <section class="section section-ruled" id="charter-lab" aria-labelledby="charter-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <p class="folio-label">SEC. 03 · CHARTER LAB &amp; SIMULATOR</p>
+            <h2 id="charter-heading" class="section-title">PoC Charter &amp; Scope-Creep Simulator</h2>
+          </div>
+          <p class="section-lede">
+            Draft a bounded experiment charter and stress-test your scope discipline. Toggle mocks, polish, and edge cases to watch how quickly a crisp PoC mutates into an unplanned MVP.
+          </p>
+        </div>
+
+        <div class="preset-strip" role="group" aria-label="Load charter preset">
+          <span class="preset-label">SPECIMEN PRESETS:</span>
+          <button type="button" class="preset-btn is-active" id="preset-offline-sync" data-preset="offline-sync">Offline Sync Engine</button>
+          <button type="button" class="preset-btn" id="preset-local-llm" data-preset="local-llm">Local LLM Triage</button>
+          <button type="button" class="preset-btn" id="preset-wasm-pdf" data-preset="wasm-pdf">WASM PDF Redactor</button>
+          <button type="button" class="preset-btn" id="preset-custom" data-preset="custom">Custom Blank</button>
+        </div>
+
+        <div class="charter-grid">
+          <!-- Left: Controls -->
+          <div class="charter-controls">
+            <div class="field-block">
+              <label for="charter-title" class="field-label">Experiment Title</label>
+              <input type="text" id="charter-title" class="text-input" value="Offline Sync Engine — CRDT Merge Budget" maxlength="80">
+            </div>
+
+            <div class="field-block">
+              <label for="charter-hypothesis" class="field-label">Core Hypothesis</label>
+              <textarea id="charter-hypothesis" class="textarea-input" rows="3">IndexedDB-backed CRDT state can reconcile 10,000 offline field-inspection edits across 4 concurrent clients in under 250ms without blocking the main UI thread.</textarea>
+            </div>
+
+            <div class="field-block">
+              <label for="charter-kill" class="field-label">Kill Criterion (Explicit Falsification Threshold)</label>
+              <input type="text" id="charter-kill" class="text-input" value="Abort if p95 merge latency exceeds 400ms or heap memory exceeds 150MB on mid-tier mobile Chrome.">
+            </div>
+
+            <div class="field-row">
+              <div class="field-block">
+                <label for="charter-risk" class="field-label">Primary Risk Dimension</label>
+                <select id="charter-risk" class="select-input">
+                  <option value="Technical Feasibility">Technical Feasibility</option>
+                  <option value="Performance &amp; Latency" selected>Performance &amp; Latency</option>
+                  <option value="Integration &amp; API">Integration &amp; API</option>
+                  <option value="Data &amp; Model Accuracy">Data &amp; Model Accuracy</option>
+                  <option value="Workflow &amp; Demand">Workflow &amp; Demand</option>
+                </select>
+              </div>
+
+              <div class="field-block">
+                <div class="range-head">
+                  <label for="charter-timebox" class="field-label">Allocated Timebox</label>
+                  <span class="mono-readout" id="timebox-value">5 days</span>
+                </div>
+                <input type="range" id="charter-timebox" class="range-input" min="2" max="28" step="1" value="5">
+                <div class="range-ticks" aria-hidden="true">
+                  <span>2d</span>
+                  <span>1 wk</span>
+                  <span>2 wks</span>
+                  <span>4 wks</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="discipline-box">
+              <p class="discipline-heading">SCOPE DISCIPLINE CONTROLS</p>
+
+              <label class="switch-row" for="toggle-mocks">
+                <span class="switch-copy">
+                  <span class="switch-title">Allow Hardcoded Mocks &amp; Stubs</span>
+                  <span class="switch-desc">Fake upstream APIs, auth tokens, and seed data to stay on the risky slice.</span>
+                </span>
+                <input type="checkbox" id="toggle-mocks" class="switch-input" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+
+              <label class="switch-row" for="toggle-skip-polish">
+                <span class="switch-copy">
+                  <span class="switch-title">Skip Production Polish &amp; Scaffolding</span>
+                  <span class="switch-desc">Omit billing, RBAC, responsive chrome, migrations, and CI hardening.</span>
+                </span>
+                <input type="checkbox" id="toggle-skip-polish" class="switch-input" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+
+              <div class="edge-slider-block">
+                <div class="range-head">
+                  <label for="slider-edge-cases" class="switch-title">Edge-Case Coverage</label>
+                  <span class="mono-readout" id="edge-case-value">15% · Happy-path spine</span>
+                </div>
+                <input type="range" id="slider-edge-cases" class="range-input" min="5" max="100" step="5" value="15">
+                <div class="range-ticks" aria-hidden="true">
+                  <span>5% Spine</span>
+                  <span>35% Hazards</span>
+                  <span>70% Defensive</span>
+                  <span>100% Prod</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Health Meter + Live Markdown Charter -->
+          <div class="charter-outputs">
+            <div class="health-meter-panel" id="health-meter" data-health="disciplined">
+              <div class="health-top">
+                <div>
+                  <p class="meta-label">SCOPE-CREEP &amp; POC HEALTH METER</p>
+                  <h3 class="health-status-title" id="health-status-label">Disciplined PoC</h3>
+                </div>
+                <div class="health-score-box">
+                  <span class="health-score-num" id="health-score">92</span>
+                  <span class="health-score-max">/ 100</span>
+                </div>
+              </div>
+
+              <div class="health-bar-track" aria-hidden="true">
+                <div class="health-bar-fill" id="health-bar-fill"></div>
+                <span class="health-marker" style="left: 45%"></span>
+                <span class="health-marker" style="left: 72%"></span>
+              </div>
+              <div class="health-scale" aria-hidden="true">
+                <span>MVP Trap</span>
+                <span>Prototype Drift</span>
+                <span>Disciplined PoC</span>
+              </div>
+
+              <div class="health-metrics">
+                <div class="metric-cell">
+                  <span class="meta-label">EST. TIME TO VERDICT</span>
+                  <span class="metric-val" id="est-verdict-time">4–5 days</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="meta-label">SIGNAL-TO-NOISE RATIO</span>
+                  <span class="metric-val" id="signal-noise-ratio">High (88%)</span>
+                </div>
+              </div>
+
+              <ul class="health-warnings" id="health-warnings" aria-live="polite">
+                <li>Tight timebox and mock-first discipline keep effort focused on the core assumption.</li>
+              </ul>
+            </div>
+
+            <div class="markdown-panel">
+              <div class="markdown-toolbar">
+                <span class="mono-readout">CHARTER.MD · LIVE SPECIFICATION</span>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-mini" id="copy-charter-btn">Copy Markdown</button>
+                  <button type="button" class="btn-mini btn-mini-ghost" id="download-charter-btn">Download .md</button>
+                </div>
+              </div>
+              <pre class="markdown-code"><code id="charter-markdown"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CURATED HISTORICAL POC ARCHIVE -->
+    <section class="section section-ruled" id="archive" aria-labelledby="archive-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <p class="folio-label">SEC. 04 · HISTORICAL ARCHIVE</p>
+            <h2 id="archive-heading" class="section-title">Iconic Proofs From the Field</h2>
+          </div>
+          <p class="section-lede">
+            History’s most consequential breakthroughs rarely started as polished products. They began as cheap, surgical instruments built to answer a single stubborn doubt.
+          </p>
+        </div>
+
+        <div class="archive-controls">
+          <div class="filter-bar" role="group" aria-label="Filter historical PoCs by category" id="archive-filters">
+            <button type="button" class="filter-btn is-active" id="filter-all" data-filter="all" aria-pressed="true">All Specimens</button>
+            <button type="button" class="filter-btn" id="filter-technical" data-filter="Technical" aria-pressed="false">Technical</button>
+            <button type="button" class="filter-btn" id="filter-demand" data-filter="Demand" aria-pressed="false">Demand</button>
+            <button type="button" class="filter-btn" id="filter-workflow" data-filter="Workflow" aria-pressed="false">Workflow</button>
+          </div>
+          <span class="mono-readout" id="archive-count">SHOWING 6 OF 6 SPECIMENS</span>
+        </div>
+
+        <div class="archive-grid" id="archive-grid">
+          <!-- Populated cleanly from curated dataset in app.js with semantic fallback rendered on load -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 05 / FOOTER: META-VERDICT FOOTER -->
+  <footer class="site-footer section-ruled" id="verdict" aria-labelledby="verdict-heading">
+    <div class="container">
+      <div class="verdict-sheet">
+        <div class="verdict-left">
+          <p class="folio-label">SEC. 05 · EXPERIMENT SIGN-OFF</p>
+          <h2 id="verdict-heading" class="verdict-title">Close POC-000: Record Your Verdict</h2>
+          <p class="verdict-lede">
+            Every Proof of Concept ends with an explicit decision—never an indefinite drift. Based on your session, did this static artifact validate its hypothesis?
+          </p>
+
+          <div class="field-block verdict-note-block">
+            <label for="verdict-note" class="field-label">Optional Field Note (logged to your local session seal)</label>
+            <input type="text" id="verdict-note" class="text-input" placeholder="e.g., Scope-creep meter caught our MVP trap immediately." maxlength="120">
+          </div>
+
+          <div class="verdict-buttons" role="group" aria-label="Record final verdict for POC-000">
+            <button type="button" class="verdict-btn verdict-btn-proven" id="verdict-proven" data-verdict="proven">
+              <span class="v-label">Proven</span>
+              <span class="v-sub">Hypothesis validated · Commit</span>
+            </button>
+            <button type="button" class="verdict-btn verdict-btn-inconclusive" id="verdict-inconclusive" data-verdict="inconclusive">
+              <span class="v-label">Inconclusive</span>
+              <span class="v-sub">Mixed signal · Clarify test</span>
+            </button>
+            <button type="button" class="verdict-btn verdict-btn-iterate" id="verdict-iterate" data-verdict="iterate">
+              <span class="v-label">Needs Iteration</span>
+              <span class="v-sub">Falsified · Revise artifact</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="verdict-seal-panel" id="verdict-seal-panel" aria-live="polite">
+          <div class="seal-header">
+            <span class="meta-label">ARCHIVAL VERDICT SEAL</span>
+            <button type="button" class="btn-reset-link" id="reset-session-btn">Reset Session</button>
+          </div>
+
+          <div class="seal-stage" id="verdict-stamp-box" data-state="open">
+            <p class="seal-placeholder" id="seal-placeholder">
+              No verdict recorded yet. Select <strong>Proven</strong>, <strong>Inconclusive</strong>, or <strong>Needs Iteration</strong> to stamp the ledger.
+            </p>
+            <div class="footer-stamp" id="footer-stamp" hidden>
+              <span class="footer-stamp-kicker" id="footer-stamp-kicker">POC-000 · FINAL DETERMINATION</span>
+              <span class="footer-stamp-word" id="footer-stamp-word">PROVEN</span>
+              <span class="footer-stamp-sub" id="footer-stamp-sub">STAMPED AT 00:00 · 4/4 MILESTONES</span>
+            </div>
+          </div>
+
+          <dl class="seal-log">
+            <div class="seal-log-row">
+              <dt>Decision State</dt>
+              <dd id="seal-decision-state">Open / Awaiting Verdict</dd>
+            </div>
+            <div class="seal-log-row">
+              <dt>Milestones Exercised</dt>
+              <dd id="seal-milestones-summary">0 of 4</dd>
+            </div>
+            <div class="seal-log-row">
+              <dt>Observer Note</dt>
+              <dd id="seal-note-echo">—</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="colophon">
+        <p class="colophon-left">
+          <strong>POC-000: Proof of Proof</strong> — Pure HTML5, Vanilla CSS, Vanilla JS. Zero frameworks, zero build steps, zero external telemetry.
+        </p>
+        <p class="colophon-right">
+          ARCHIVAL EDITION · SPEC REV. 1.0
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
